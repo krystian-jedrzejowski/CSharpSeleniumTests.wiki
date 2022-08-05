@@ -24,22 +24,17 @@
     ```csharp
     driver.Navigate().GoToUrl("https://google.com");
     ```
-9. Znajdź na stronie przycisk "Zgadzam się" przypisz do zmiennej `agreeBtn` i kliknij w niego:
+9. Znajdź na stronie przycisk "Zgadzam się" przypisz do zmiennej `agreeBtn` i kliknij w niego. Aby znaleźć odpowiedni CSS selektor kliknij prawym przyciskiem myszy na przycisku i wybierz opcję `Zbadaj` (Inspect), a następnie znajdź przycisk w HTML-u i zdefiniuj odpowiedni selektor.
     ```csharp
-    IWebElement agreeBtn = driver.FindElement(By.CssSelector("#zV9nZe"));
+    IWebElement agreeBtn = driver.FindElement(By.CssSelector("#L2AGLb"));
     agreeBtn.Click();
     ```
-10. Znajdź na stronie pole do wpisywania tekstu przypisz do zmiennej `searchTxt` i wpisz w pole "Quality Assurance":
+10. Znajdź na stronie pole do wpisywania tekstu przypisz do zmiennej `searchTxt` i wpisz w pole tekst "Quality Assurance", a następnie zatwierdź klawiszem `Enter`:
     ```csharp
     IWebElement searchTxt = driver.FindElement(By.CssSelector("input[name=q]"));
-    searchTxt.SendKeys("Quality Assurance");
+    searchTxt.SendKeys("Quality Assurance" + Keys.Enter);
     ```
-11. Znajdź na stronie przycisk "Szukaj", przypisz do zmiennej `searchBtn`, a następnie kliknij w przycisk:
-    ```csharp
-    IWebElement searchBtn = driver.FindElement(By.CssSelector("input[value='Szukaj w Google']"));
-    searchBtn.Click();
-    ```
-12. Zamknij instancję WebDrivera:
+11. Zamknij przeglądarkę:
     ```csharp
     driver.Quit();
     ```
