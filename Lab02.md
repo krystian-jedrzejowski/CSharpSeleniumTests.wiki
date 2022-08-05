@@ -13,33 +13,33 @@
 4. W zakladce `Test` kliknij w opcję `TestExplorer` - otworzy się okienko z testami.
 5. W oknie Test Explorer znajdź test `PlayWithSelenium` i uruchom go zielonym przyciskiem `Run` - powinna się uruchomić przeglądarka Chrome.
 6. Ustaw implicit wait na 10 sec. (czekanie na elementy):
-    ```java
+    ```csharp
     driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
     ```
 7. Zmaksymalizuj okno przeglądarki (przetestuj uruchamiając test jak w pkt. 5):
-    ```java
+    ```csharp
     driver.Manage().Window.Maximize();
     ```
 8. Wejdź na stronę http://google.pl (przetestuj):
-    ```java
+    ```csharp
     driver.Navigate().GoToUrl("https://google.com");
     ```
 9. Znajdź na stronie przycisk "Zgadzam się" przypisz do zmiennej `agreeBtn` i kliknij w niego:
-    ```java
+    ```csharp
     IWebElement agreeBtn = driver.FindElement(By.CssSelector("#zV9nZe"));
     agreeBtn.Click();
     ```
 10. Znajdź na stronie pole do wpisywania tekstu przypisz do zmiennej `searchTxt` i wpisz w pole "Quality Assurance":
-    ```java
+    ```csharp
     IWebElement searchTxt = driver.FindElement(By.CssSelector("input[name=q]"));
     searchTxt.SendKeys("Quality Assurance");
     ```
 11. Znajdź na stronie przycisk "Szukaj", przypisz do zmiennej `searchBtn`, a następnie kliknij w przycisk:
-    ```java
+    ```csharp
     IWebElement searchBtn = driver.FindElement(By.CssSelector("input[value='Szukaj w Google']"));
     searchBtn.Click();
     ```
 12. Zamknij instancję WebDrivera:
-    ```java
+    ```csharp
     driver.Quit();
     ```
