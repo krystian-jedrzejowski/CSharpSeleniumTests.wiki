@@ -9,73 +9,71 @@
     {
     }
     ```
-3. Stwórz instancję WebDrivera (ustaw implicit wait, zmaksymalizuj) w metodzie `correctLoginTest`:
-    ```java
-    System.setProperty("webdriver.chrome.driver", "c:/dev/driver/chromedriver.exe");
-    WebDriver driver = new ChromeDriver();
-    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-    driver.manage().window().maximize();
+3. Otwórz przeglądarkę, ustaw implicit wait, zmaksymalizuj, w metodzie `CorrectLoginTest`:
+    ```csharp
+    IWebDriver driver = new ChromeDriver();
+    driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+    driver.Manage().Window.Maximize();
     ```
-4. Wejdź na stronę „http://localhost:4444/”:
-    ```java
-    driver.get("http://localhost:4444/");
+4. Wejdź na stronę „http://spc-app-sprint4.azurewebsites.net/”:
+    ```csharp
+    driver.Navigate().GoToUrl("http://spc-app-sprint4.azurewebsites.net/");
     ```
 5. Znajdź na stronie pole do wpisywania adresu email, przypisz to pole do zmiennej `emailTxt` i wpisz w pole tekst "test@test.com":
-    ```java
-    WebElement emailTxt = driver.findElement(By.cssSelector("#Email"));
-    emailTxt.sendKeys("test@test.com");
+    ```csharp
+    IWebElement emailTxt = driver.FindElement(By.CssSelector("#Email"));
+    emailTxt.SendKeys("test@test.com");
     ```
 6. Znajdź na stronie pole do wpisywania hasła, przypisz to pole do zmiennej `passwordTxt` i wpisz w pole tekst "Test1!" (podobnie jak w pkt. 5).
 7. Znajdź na stronie przycisk "Log in", przypisz go do zmiennej `loginBtn`, a następnie kliknij w przycisk:
-    ```java
-    WebElement loginBtn = driver.findElement(By.cssSelector("button[type=submit]"));
-    loginBtn.click();
+    ```csharp
+    IWebElement loginBtn = driver.FindElement(By.CssSelector("button[type=submit]"));
+    loginBtn.Click();
     ```
 8. Po zalogowaniu znajdź na stronie element zawierający tekst "Welcome test@test.com" i przypisz go do zmiennej `welcomeElm`:
-    ```java
-    WebElement welcomeElm = driver.findElement(By.cssSelector(".profile_info>h2"));
+    ```csharp
+    IWebElement welcomeElm = driver.FindElement(By.CssSelector(".profile_info>h2"));
     ```
 9. Wykonaj asercję sprawdzającą czy element `welcomeElm` wyświetla się na stronie:
-    ```java
-    Assert.assertTrue(welcomeElm.isDisplayed());
+    ```csharp
+    Assert.IsTrue(welcomeElm.Displayed);
     ```
 10. Pobierz tekst z elementu `welcomeElm` i wykonaj asercję czy podany tekst zawiera frazę "Welcome":
-    ```java
-    Assert.assertTrue(welcomeElm.getText().contains("Welcome"));
+    ```csharp
+    Assert.IsTrue(welcomeElm.Text.Contains("Welcome"));
     ```
 11. Zamknij instancję WebDrivera:
-    ```java
-    driver.quit();
+    ```csharp
+    driver.Quit();
     ```
 
 ---
 <details>
   <summary>Rozwiązanie:</summary>
 
-```java
-@Test
-public void correctLoginTest() {
-    System.setProperty("webdriver.chrome.driver", "c:/dev/driver/chromedriver.exe");
-    WebDriver driver = new ChromeDriver();
-    driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-    driver.manage().window().maximize();
+```csharp
+[Test]
+public void CorrectLoginTest()
+{
+    IWebDriver driver = new ChromeDriver();
+    driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+    driver.Manage().Window.Maximize();
+    driver.Navigate().GoToUrl("http://spc-app-sprint4.azurewebsites.net/");
 
-    driver.get("http://localhost:4444/");
+    IWebElement emailTxt = driver.FindElement(By.CssSelector("#Email"));
+    emailTxt.SendKeys("test@test.com");
 
-    WebElement emailTxt = driver.findElement(By.cssSelector("#Email"));
-    emailTxt.sendKeys("test@test.com");
+    IWebElement passwordTxt = driver.FindElement(By.CssSelector("#Password"));
+    passwordTxt.SendKeys("Test1!");
 
-    WebElement passwordTxt = driver.findElement(By.cssSelector("#Password"));
-    passwordTxt.sendKeys("Test1!");
+    IWebElement loginBtn = driver.FindElement(By.CssSelector("button[type=submit]"));
+    loginBtn.Click();
 
-    WebElement loginBtn = driver.findElement(By.cssSelector("button[type=submit]"));
-    loginBtn.click();
+    IWebElement welcomeElm = driver.FindElement(By.CssSelector(".profile_info>h2"));
+    Assert.IsTrue(welcomeElm.Displayed);
+    Assert.IsTrue(welcomeElm.Text.Contains("Welcome"));
 
-    WebElement welcomeElm = driver.findElement(By.cssSelector(".profile_info>h2"));
-    Assert.assertTrue(welcomeElm.isDisplayed());
-    Assert.assertTrue(welcomeElm.getText().contains("Welcome"));
-
-    driver.quit();
+    driver.Quit();
 }
 ```
 </details>
