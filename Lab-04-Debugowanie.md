@@ -1,12 +1,13 @@
 # Lab 04
 <br/>
 
-1. Otwórz klasę `Lab_3_Test_Poprawnego_Logowania_Test`
+1. Otwórz klasę `Lab03CorrectLoginTest`
 2. Ustaw "BreakPoint" klikając przy numerze lini kodu jak poniżej:
-    ![Screenshot_2019-07-31_at_15.42.05](uploads/244a2f75fcc2dbfeb2f8362b18c0ede8/Screenshot_2019-07-31_at_15.42.05.png)
-3. Uruchom test w trybie Debug klikając w zielony trójkąt przy metodzie testowej, wybierając opcję "Debug correctLoginTest":
-    ![Screenshot_2019-07-31_at_15.42.37](uploads/dfe3b44143181b4d54d0dc3a4cc0238c/Screenshot_2019-07-31_at_15.42.37.png)
-4. Test uruchomiony w trybie debug zatrzyma się w liniach, gdzie ustawiony został "BreakPoint". Dodatkowo po uruchomieniu pojawi się okno debugowania jak poniżej:
+   ![image](https://user-images.githubusercontent.com/1032741/183074453-dfa0540a-7f43-48cd-abc4-6e81f9155bc9.png)
+3. Uruchom test w trybie Debug klikając prawym przyciskiem myszy na test w oknie `Test Explorer` wybierając opcję `Debug`:
+   ![image](https://user-images.githubusercontent.com/1032741/183074584-e6b80b68-0b04-4b95-85b2-f4c0492878cf.png)
+
+4. Test uruchomiony w trybie debug zatrzyma się w liniach, gdzie ustawiony został "BreakPoint". Dodatkowo po uruchomieniu pojawią się dodatkowe opcje debugowania jak poniżej:
     ![Screenshot_2019-07-31_at_15.44.15](uploads/3e1f9c6a65d5eb4152ac67593ca52fd1/Screenshot_2019-07-31_at_15.44.15.png)
 
 Opis ważniejszych funkcji okna Debugowania:
