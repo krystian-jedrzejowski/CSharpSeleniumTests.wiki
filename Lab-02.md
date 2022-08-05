@@ -38,3 +38,27 @@
     ```csharp
     driver.Quit();
     ```
+
+---
+<details>
+  <summary>Rozwiązanie:</summary>
+
+```csharp
+[Test]
+public void PlayWithSelenium()
+{
+    IWebDriver driver = new ChromeDriver();
+    driver.Manage().Timeouts().ImplicitWait = TimeSpan.FromSeconds(10);
+    driver.Manage().Window.Maximize();
+    driver.Navigate().GoToUrl("https://google.com");
+    
+    IWebElement agreeBtn = driver.FindElement(By.CssSelector("#L2AGLb"));
+    agreeBtn.Click();
+    
+    IWebElement searchTxt = driver.FindElement(By.CssSelector("input[name=q]"));
+    searchTxt.SendKeys("Quality Assurance" + Keys.Enter);
+
+    driver.Quit();
+}
+```
+</details>
