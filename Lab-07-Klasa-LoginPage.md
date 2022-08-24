@@ -2,7 +2,7 @@
 <br/>
 
 1. Stwórz nowy folder o nazwie `Pages`, a następnie w folderze `Pages` stwórz klasę o nazwie `LoginPage`.
-   ![image](https://user-images.githubusercontent.com/1032741/186399124-1efa4be0-aeb7-4114-aa4d-75a0b9e3ed41.png)
+   ![image](https://user-images.githubusercontent.com/1032741/186399226-83c94817-1bca-4d18-862b-68054c684926.png)
 
 2. W klasie `LoginPage` zdefiniuj zmienną o nazwie `Driver` typu `IWebDriver` z dostępem typu `protected` (dostępna w klasie oraz w klasach, które rozszerzają daną klasę):
     ```csharp
@@ -20,7 +20,7 @@
     private IWebElement EmailTxt => this.Driver.FindElement(By.CssSelector("#Email"));
     ```
 5. Analogicznie jak w punkcie 4 dodaj właściwości `PasswordTxt`, `LoginBtn` z odpowiednimi selektorami.
-7. Do klasy `LoginPage` dodaj metodę publiczną `TypeEmail`, która jako argument przyjmuje parametr typu `String`. W ciele metody wyczyść tekst w odpowiednim "WebElemencie" oraz wpisz w niego tekst podany jako argument metody. Metoda musi zwracać typ `LoginPage`:
+6. Do klasy `LoginPage` dodaj metodę publiczną `TypeEmail`, która jako argument przyjmuje parametr typu `String`. W ciele metody wyczyść tekst w odpowiednim "WebElemencie" oraz wpisz w niego tekst podany jako argument metody. Metoda musi zwracać typ `LoginPage`:
     ```csharp
     public LoginPage TypeEmail(string email)
     {
@@ -39,6 +39,7 @@
     }
     ```
 9.  Aktualnie IntelliJ podświetla nam `HomePage` na czerwono ponieważ taka klasa nie istnieje. Aby to naprawić dodaj ją jak poniżej (zdefiniuj zmienną `Driver` i konstruktor analogicznie jak w klasie `LoginPage`):
+   ![image](https://user-images.githubusercontent.com/1032741/186399602-08076b13-dfd9-40a0-bf4c-cb6131db370f.png)
 10. W klasie `LoginPage` dodaj metodę `SubmitLoginWithFailure`, która jak metoda z punktu 9 klika w `LoginBtn`, ale zwraca obiekt typu `LoginPage` (w tym wypadku instancję samej siebie czyli this):
     ```csharp
     public LoginPage SubmitLoginWithFailure()
