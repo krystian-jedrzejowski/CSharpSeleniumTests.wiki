@@ -2,6 +2,8 @@
 <br/>
 
 1. Stwórz nowy folder o nazwie `Pages`, a następnie w folderze `Pages` stwórz klasę o nazwie `LoginPage`.
+   ![image](https://user-images.githubusercontent.com/1032741/186399124-1efa4be0-aeb7-4114-aa4d-75a0b9e3ed41.png)
+
 2. W klasie `LoginPage` zdefiniuj zmienną o nazwie `Driver` typu `IWebDriver` z dostępem typu `protected` (dostępna w klasie oraz w klasach, które rozszerzają daną klasę):
     ```csharp
     protected IWebDriver Driver;
