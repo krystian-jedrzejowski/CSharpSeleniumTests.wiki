@@ -1,7 +1,7 @@
 # Lab 03
 <br/>
 
-1. Stwórz nową klasę w folderze `test\java` o nazwie `Lab03CorrectLoginTest`
+1. Stwórz nową klasę w folderze `Tests` o nazwie `Lab03CorrectLoginTest`
 2. Stwórz metodę testową `CorrectLoginTest` w klasie `Lab03CorrectLoginTest`:
     ```csharp
     [Test]
